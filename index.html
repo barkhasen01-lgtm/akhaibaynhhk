@@ -2959,7 +2959,7 @@ video {
         .k3d-label{font-size:12.5px}
         button,a[href^="tel:"]{min-height:44px}
         :focus-visible{outline:3px solid #fb923c !important;outline-offset:2px}
-        #text-size{position:fixed;left:16px;bottom:16px;z-index:35;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:999px;background:#f8fafc;color:#0f172a;font:800 17px Inter,system-ui,sans-serif;border:2px solid #0f172a;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);cursor:pointer}
+        #text-size{position:fixed;right:16px;bottom:16px;z-index:35;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:999px;background:#f8fafc;color:#0f172a;font:800 17px Inter,system-ui,sans-serif;border:2px solid #0f172a;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);cursor:pointer}
         #text-size b{font-size:22px;line-height:1}
         /* phones: a call bar that is always there, with the number written out */
         @media(max-width:767px){
@@ -2969,7 +2969,7 @@ video {
             #call-bar a:first-child{background:#047857}
             #call-bar a:last-child{background:#c2410c}
             #call-bar::before{content:""}
-            #text-size{left:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:56px;min-height:56px;padding:0;justify-content:center;border-radius:14px;border-width:0}
+            #text-size{left:12px;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:56px;min-height:56px;padding:0;justify-content:center;border-radius:14px;border-width:0}
             #text-size span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
             html.big-text #call-bar a{font-size:16px}
             body{padding-bottom:86px}
