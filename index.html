@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
         /* Industrial Architectural Grid & Ember Glows */
         .bg-grid-pattern {
@@ -2985,6 +2985,48 @@ video {
             body{padding-bottom:86px}
         }
         @media(min-width:768px){#call-bar{display:none}}
+
+        /* ---------- layout fixes found in the bug check (2026-12-17) ---------- */
+        /* Key stats: on phones (and with big text) the number + label pushed past the screen edge */
+        .stats-grid>div{min-width:0}
+        .stats-grid>div>div:last-child{min-width:0;overflow-wrap:anywhere}
+        @media(max-width:519px){
+            .stats-grid{gap:12px}
+            .stats-grid>div{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+            .stats-grid .text-2xl{font-size:1.4rem;line-height:1.2}
+        }
+        /* "Ask for prices" notes: the long setting name in <code> ran off narrow screens */
+        #electric-draft-note>*,#heater-draft-note>*{min-width:0}
+        #electric-draft-note code,#heater-draft-note code{overflow-wrap:anywhere}
+        /* Small phones: the company name slid under the search and cart buttons (worst with big text on).
+           Header sizes are fixed in px here so the big-text setting cannot push them over the name. */
+        @media(max-width:419px){
+            nav>div:first-child{padding-left:12px;padding-right:12px;gap:8px}
+            nav>div:first-child>a{gap:8px}
+            nav>div:first-child>a>div:first-child{width:38px;height:38px}
+            nav .brand-name{font-size:15px;line-height:1.1}
+            nav>div:first-child>div:last-child{gap:6px}
+            nav>div:first-child>div:last-child>button{min-height:40px;height:40px;font-size:14px !important}
+            nav>div:first-child>div:last-child>button[aria-label="Хайлт"],#menu-toggle{width:40px}
+            nav>div:first-child>div:last-child>button[aria-label="Сагс"]{padding:0 10px;gap:8px}
+            #cart-badge{font-size:12px !important;min-width:22px;height:22px}
+        }
+        /* Header subtitle ("Каракан Усан Цамцтай Зуух"): one line, cut with "…" when there is no room, never taller than the header */
+        nav>div:first-child>a>div.min-w-0{overflow:hidden}
+        nav>div:first-child>a>div.min-w-0>p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        /* Phones and small tablets: let "АХАЙ БАЯН" go onto two lines rather than be cut off */
+        @media(max-width:639px){nav .brand-name{white-space:normal;display:block}}
+        /* The small "ХХК" tag next to the name is the first thing to go when space is short */
+        html.big-text nav .brand-name+span{display:none !important}
+        @media(min-width:1280px) and (max-width:1439px){nav .brand-name+span{display:none !important}}
+        /* Desktop menu: keep each item on one line instead of breaking "Каракан / зуух" */
+        #desktop-nav a{white-space:nowrap}
+        /* With big text the seven menu links do not fit beside the name: use the big menu button instead */
+        @media(max-width:1799px){html.big-text #desktop-nav{display:none !important}html.big-text #menu-toggle{display:flex !important}}
+        @media(max-width:1439px){#desktop-nav{gap:1rem}#desktop-nav a{font-size:.9rem !important}}
+        /* Phone call bar: never split a phone number over two lines */
+        #call-bar a span{white-space:nowrap}
+        @media(max-width:359px){#call-bar a{font-size:15px !important;gap:6px !important}}
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden">
@@ -3032,7 +3074,7 @@ video {
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <span class="font-black text-base sm:text-xl tracking-tight text-white whitespace-nowrap">АХАЙ БАЯН</span>
+                        <span class="brand-name font-black text-base sm:text-xl tracking-tight text-white whitespace-nowrap">АХАЙ БАЯН</span>
                         <span class="hidden min-[420px]:inline-block text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-red-400 px-2 py-0.5 rounded border border-slate-700">ХХК</span>
                     </div>
                     <p class="hidden min-[420px]:block text-xs text-slate-400 font-medium">Каракан Усан Цамцтай Зуух</p>
@@ -3040,7 +3082,7 @@ video {
             </a>
 
             <!-- Desktop Menu Links -->
-            <div class="hidden xl:flex items-center gap-5 2xl:gap-6 text-sm font-semibold text-slate-300">
+            <div id="desktop-nav" class="hidden xl:flex items-center gap-5 2xl:gap-6 text-sm font-semibold text-slate-300">
                 <a href="#products" class="hover:text-red-400 transition py-2">Каракан зуух</a>
                 <a href="#electric" class="hover:text-sky-400 transition py-2">Цахилгаан зуух</a>
                 <a href="#ten" class="hover:text-amber-400 transition py-2">ТЭН сэлбэг</a>
@@ -3196,7 +3238,7 @@ video {
                 <div class="lg:col-span-5">
                     <div class="k3d-card">
                         <div class="k3d-top">
-                            <div class="k3d-title"><span class="k3d-dot"></span><span>3D загвар · чирж эргүүлнэ</span></div>
+                            <div class="k3d-title"><span class="k3d-dot"></span><span id="k3d-title-text">3D загвар · чирж эргүүлнэ</span></div>
                             <div class="k3d-modes" role="group" aria-label="Харах горим">
                                 <button type="button" id="k3d-cut" aria-pressed="true">Огтлол</button>
                                 <button type="button" id="k3d-full" aria-pressed="false">Бүтэн</button>
@@ -3316,7 +3358,7 @@ video {
     <!-- 4-Column Key Stats & Trust Banner -->
     <section class="bg-slate-900/90 border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="stats-grid grid grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-950/70 border border-slate-800/80">
                     <div class="w-12 h-12 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-500 text-xl shrink-0">
                         <i class="fa-solid fa-shield-halved"></i>
@@ -5971,7 +6013,7 @@ video {
 }
     </script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 /* ---------- 3D upgrade: interactive Karakan boiler, hero embers, card tilt ---------- */
 {
@@ -6008,7 +6050,8 @@ bCut.addEventListener('click', () => setMode(true));
 bFull.addEventListener('click', () => setMode(false));
 
 function fallback() {
-    $id('k3d-fallback').hidden = false; canvas.style.display = 'none'; labelsEl.style.display = 'none'; hint.style.display = 'none';
+    $id('k3d-fallback').hidden = false; canvas.style.display = 'none';
+    if ($id('k3d-title-text')) $id('k3d-title-text').textContent = 'Зуухны бүтэц'; // no WebGL: the drawing cannot be turned, so do not say it can labelsEl.style.display = 'none'; hint.style.display = 'none';
     $id('k3d-cut').parentElement.style.display = 'none';
 }
 
