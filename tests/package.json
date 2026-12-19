@@ -1,0 +1,11 @@
+{
+  "name": "akhaibaynhhk-site-tests",
+  "private": true,
+  "description": "Smoke tests for the Ахай Баян ХХК static site",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
