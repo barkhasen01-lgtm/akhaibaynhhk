@@ -4253,7 +4253,8 @@ video {
             // Paste the URL of a form service that accepts JSON (Formspree, Web3Forms, FormSubmit, your own server ...).
             // While this is empty NOTHING is sent automatically: the visitor is offered a pre-filled e-mail and your phone
             // numbers instead, and is told plainly that the request has not been sent yet.
-            FORM_ENDPOINT: '',
+            // FormSubmit (free): the first request sends an "Activate Form" e-mail to EMAIL; click it once and orders arrive there.
+            FORM_ENDPOINT: 'https://formsubmit.co/ajax/ahaibayan.hhk@gmail.com',
             EMAIL: 'ahaibayan.hhk@gmail.com',
             PHONES: [
                 { tel: '99108627', label: '9910-8627' },
@@ -5673,9 +5674,12 @@ video {
             const res = await fetch(CONFIG.FORM_ENDPOINT, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({ subject: 'Ахай Баян — ' + subject, ...data, message: text })
+                body: JSON.stringify({ _subject: 'Ахай Баян — ' + subject, _template: 'table', _captcha: 'false', subject: 'Ахай Баян — ' + subject, ...data, message: text })
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
+            // FormSubmit answers 200 with success "false" (e.g. before the form is activated): that is NOT delivered.
+            const reply = await res.json().catch(() => ({}));
+            if (reply.success === false || reply.success === 'false') throw new Error(reply.message || 'not delivered');
             return { sent: true };
         }
 
