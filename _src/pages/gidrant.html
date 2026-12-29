@@ -1,0 +1,80 @@
+title: Галын гидрант, багана | Ахай Баян ХХК
+description: Ширмэн галын гидрант 0.5–2.5 м ба гидрантын багана. Хэрхэн ашиглах 3D заавар.
+crumb: Галын гидрант, багана
+---
+    <section id="hydrant" class="sec px-4 sm:px-6 lg:px-8 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-2xl mb-10">
+                <h1 class="page-title">Галын Гидрант ба Багана</h1>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">Усан хангамжийн шугамын худагт суурилуулж, гал унтраахад ус авах зориулалттай газар доорх гидрант. Зэвэнд тэсвэртэй, 0.5, 0.75, 1, 1.5, 2, 2.5 метрийн өндөртэй. Гидрантаас ус авах багана мөн бий.</p>
+            </div>
+
+            <div class="pgrid">
+                <div id="hydrant-grid">
+                    <!-- Cards dynamically rendered by JS -->
+                </div>
+                <div class="h-ask bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between gap-6">
+                    <div>
+                        <h3 class="text-xl font-black text-white mb-4">Захиалахдаа юу хэлэх вэ?</h3>
+                        <ol class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="shrink-0 w-10 h-10 rounded-xl bg-red-600/20 text-red-400 border border-red-500/30 font-black flex items-center justify-center">1</span>
+                            <span class="text-slate-300 leading-relaxed"><strong class="text-white">Өндөр (H).</strong> Худгийн гүнд тохирох гидрантын өндрийг сонгоно: 0.5, 0.75, 1, 1.5, 2 эсвэл 2.5 метр. Хуучин гидрант байвал түүний өндрийг хэмжээрэй.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="shrink-0 w-10 h-10 rounded-xl bg-red-600/20 text-red-400 border border-red-500/30 font-black flex items-center justify-center">2</span>
+                            <span class="text-slate-300 leading-relaxed"><strong class="text-white">Холболт.</strong> Шугамын голч болон суурийн фланцын хэмжээ. Мэдэхгүй бол зургийг нь аваарай.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="shrink-0 w-10 h-10 rounded-xl bg-red-600/20 text-red-400 border border-red-500/30 font-black flex items-center justify-center">3</span>
+                            <span class="text-slate-300 leading-relaxed"><strong class="text-white">Тоо ширхэг.</strong> Хэдэн ширхэг, хэзээ хэрэгтэйгээ хэлээрэй.</span>
+                        </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Тохирох хэмжээг төслийн зураг эсвэл усан хангамжийн байгууллагаасаа баталгаажуулна уу. Суурилуулалтыг мэргэжлийн байгууллага хийнэ.</p>
+                        <a href="tel:99108627" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-phone"></i><span>9910-8627</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filled in by JS; invisible (but keeping its space) until the photo has loaded -->
+            <p data-photo-credit="unfire" class="invisible mt-6 text-xs text-slate-400 leading-relaxed flex items-start gap-2"></p>
+            <p data-photo-credit="pulscen" class="invisible mt-2 text-xs text-slate-400 leading-relaxed flex items-start gap-2"></p>
+
+            <!-- 3D step-by-step guide. Without WebGL only the written steps are shown, all at once. -->
+            <div class="k3d-card mt-10" id="h3d">
+                <div class="k3d-top">
+                    <h3 class="k3d-title"><span class="k3d-dot"></span><span>Гидрантыг хэрхэн ашиглах вэ? · 3D заавар</span></h3>
+                </div>
+                <div class="h3d-body">
+                    <div class="k3d-stage" id="h3d-stage" role="group" aria-label="3D загвар. Зүүн, баруун сумаар эргүүлнэ" hidden>
+                        <canvas id="h3d-canvas" role="img" aria-label="Галын гидрант ашиглах алхмуудыг харуулсан, эргүүлж болох 3D загвар"></canvas>
+                        <div class="k3d-labels" id="h3d-labels" aria-hidden="true"></div>
+                        <div class="k3d-hint" id="h3d-hint"><i class="fa-solid fa-hand-pointer"></i> Чирж эргүүлээрэй</div>
+                    </div>
+                    <div>
+                        <div class="h3d-nums" id="h3d-nums" role="group" aria-label="Алхам сонгох" hidden></div>
+                        <ol class="h3d-steps" id="h3d-steps" aria-live="polite">
+                        <li data-step="1"><b>1. Худгийн тагийг онгойлго</b><span>Худгийн тагийг авч холдуулаад, гидрантын толгойн хамгаалалтын тагийг авна.</span></li>
+                        <li data-step="2"><b>2. Багана холбо</b><span>Гидрантын баганыг толгой дээр нь тавьж, <strong>цагийн зүүний дагуу</strong> тултал нь эргүүлж чангална. Баганын хоёр хаалт хаалттай байх ёстой.</span></li>
+                        <li data-step="3"><b>3. Усыг аажуухан нээ</b><span>Дээд түлхүүрийг <strong>цагийн зүүний эсрэг 1–2 эргүүлээд</strong> хүлээнэ. Багана усаар дүүрч, чимээ нь зогсоно.</span></li>
+                        <li data-step="4"><b>4. Бүрэн нээ</b><span>Чимээ зогссоны дараа түлхүүрийг мөн тэр зүгт <strong>дахин 10–14 эргүүлж</strong> гидрантыг бүрэн нээнэ.</span></li>
+                        <li data-step="5"><b>5. Хоолой холбож ус ав</b><span>Галын хоолойг баганад холбоод, баганын хоёр хаалтыг аажуухан нээнэ. Ус гарч эхэлнэ.</span></li>
+                        <li data-step="6"><b>6. Дууссаны дараа хаа</b><span><strong>Эхлээд баганын хаалтуудыг</strong>, дараа нь түлхүүрээр гидрантыг хаана. Хоолой, баганыг салгаж, тагуудыг буцааж тавина.</span></li>
+                        </ol>
+                        <div class="h3d-ctrl" id="h3d-ctrl" hidden>
+                            <button type="button" id="h3d-prev">← Өмнөх</button>
+                            <button type="button" id="h3d-next" class="go">Дараах →</button>
+                            <button type="button" id="h3d-play" class="wide">▶ Бүгдийг дарааллаар үзэх</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="h3d-warn"><strong>Гал гарвал эхлээд 101 дугаарт залгана.</strong> Энэ бол ерөнхий танилцуулга. Гидрантыг гал унтраах алба болон сургалтад хамрагдсан хүн ажиллуулна. Түлхүүр эргэхгүй бол хүчлэхгүй: баганын хаалтууд хаалттай эсэхийг шалгана.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- others -->
