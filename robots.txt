@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://akhaibayn.us.kg/sitemap.xml
+Sitemap: https://akhaibayan.work.gd/sitemap.xml
