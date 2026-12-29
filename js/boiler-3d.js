@@ -1,4 +1,4 @@
-/* ---------- 3D upgrade: interactive Karakan boiler, hero embers, card tilt ---------- */
+/* ---------- 3D upgrade: interactive Karakan boiler ---------- */
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $id = (x) => document.getElementById(x);
@@ -44,6 +44,7 @@ if (window.THREE) { try { R = new THREE.WebGLRenderer({ canvas, antialias: true,
 
 if (!R) { fallback(); } else {
     R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    R.setClearColor(0xeceeec, 1); // the same grey as .k3d-stage; a solid background keeps the fire orange
     R.outputEncoding = THREE.sRGBEncoding;
     R.toneMapping = THREE.ACESFilmicToneMapping;
     R.toneMappingExposure = 1.15;
@@ -52,9 +53,9 @@ if (!R) { fallback(); } else {
     const look = new THREE.Vector3(0.2, 1.3, 0);
 
     /* lights: cool key from the left, warm fire from inside */
-    S.add(new THREE.HemisphereLight(0x9fb4d8, 0x1a0606, 0.55));
-    const key = new THREE.DirectionalLight(0xdfe8ff, 1.5); key.position.set(-4, 6, 5); S.add(key);
-    const rim = new THREE.DirectionalLight(0xff6a3d, 0.9); rim.position.set(5, 3, -4); S.add(rim);
+    S.add(new THREE.HemisphereLight(0xffffff, 0x8f8a84, 1.15));
+    const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(-4, 6, 5); S.add(key);
+    const rim = new THREE.DirectionalLight(0xffd9c2, 0.7); rim.position.set(5, 3, -4); S.add(rim);
 
     const rig = new THREE.Group(); S.add(rig);
     const boiler = new THREE.Group(); boiler.position.x = -0.9; rig.add(boiler);
@@ -83,7 +84,7 @@ if (!R) { fallback(); } else {
         box(W * 0.16, H * 0.52, T, shell, W / 2 - W * 0.08, y0 + H * 0.4, D / 2 - T / 2)
     ];
     /* steel edge trim keeps the outline readable when panels fade */
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W, H, D)), new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.35 }));
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W, H, D)), new THREE.LineBasicMaterial({ color: 0x5a6468, transparent: true, opacity: 0.5 }));
     edges.position.set(0, yc, 0); boiler.add(edges);
 
     /* water jacket: glowing gradient from cold blue (bottom) to hot red (top), animated flow bands */
@@ -132,7 +133,7 @@ if (!R) { fallback(); } else {
 
     /* radiator and the two pipes that join it */
     const radiator = new THREE.Group(); radiator.position.set(2.05, 0, -0.15); rig.add(radiator);
-    const radMat = new THREE.MeshStandardMaterial({ color: 0xd9dee6, metalness: 0.35, roughness: 0.45, emissive: 0x000000 });
+    const radMat = new THREE.MeshStandardMaterial({ color: 0x9aa4a9, metalness: 0.35, roughness: 0.45, emissive: 0x000000 });
     for (let i = 0; i < 7; i++) box(0.1, 1.2, 0.3, radMat, -0.36 + i * 0.12, 1.15, 0, radiator);
     box(0.92, 0.07, 0.12, radMat, 0, 1.78, 0, radiator); box(0.92, 0.07, 0.12, radMat, 0, 0.52, 0, radiator);
     [[-0.4, 0.38], [0.4, 0.38]].forEach(([x, y]) => box(0.06, y, 0.06, radMat, x, y / 2 + 0.12, 0, radiator));
@@ -164,7 +165,7 @@ if (!R) { fallback(); } else {
     const resetP = (i, rand) => { fpos[i * 3] = (Math.random() - 0.5) * fbW * 0.75; fpos[i * 3 + 1] = fireBaseY; fpos[i * 3 + 2] = 0.12 + (Math.random() - 0.5) * fbD * 0.6; life[i] = rand ? Math.random() : 0; speed[i] = 0.5 + Math.random() * 0.7; };
     for (let i = 0; i < FN; i++) resetP(i, true);
     fg.setAttribute('position', new THREE.BufferAttribute(fpos, 3)); fg.setAttribute('color', new THREE.BufferAttribute(fcol, 3));
-    const fire = new THREE.Points(fg, new THREE.PointsMaterial({ size: 0.32, map: sprite, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    const fire = new THREE.Points(fg, new THREE.PointsMaterial({ size: 0.24, map: sprite, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     boiler.add(fire);
     const fireLight = new THREE.PointLight(0xff6a1a, 2.4, 6, 2); fireLight.position.set(0, fbY, 0.3); boiler.add(fireLight);
     const fireCol = new THREE.Color(), hotC = new THREE.Color(0xfff1a8), midC = new THREE.Color(0xff7a1a), endC = new THREE.Color(0x7a0c05);
@@ -187,22 +188,22 @@ if (!R) { fallback(); } else {
     const SN = 18, sg = new THREE.BufferGeometry(), spos = new Float32Array(SN * 3), slife = new Float32Array(SN);
     for (let i = 0; i < SN; i++) slife[i] = i / SN;
     sg.setAttribute('position', new THREE.BufferAttribute(spos, 3));
-    const smoke = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0x8a94a6, size: 0.55, map: sprite, transparent: true, opacity: 0.18, depthWrite: false }));
+    const smoke = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0x7b8387, size: 0.55, map: sprite, transparent: true, opacity: 0.18, depthWrite: false }));
     boiler.add(smoke);
     function runSmoke(dt) { for (let i = 0; i < SN; i++) { slife[i] = (slife[i] + dt * 0.18) % 1; const L = slife[i]; spos[i * 3] = -0.25 + Math.sin(L * 5 + i) * 0.12 * L + L * 0.35; spos[i * 3 + 1] = y0 + H + 1.0 + L * 1.4; spos[i * 3 + 2] = -0.3; } sg.attributes.position.needsUpdate = true; }
 
     /* floor glow + contact shadow */
-    const floorTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); let r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(255,90,40,.32)'); r.addColorStop(0.45, 'rgba(120,20,10,.14)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); r = g.createRadialGradient(128, 128, 0, 128, 128, 52); r.addColorStop(0, 'rgba(0,0,0,.7)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+    const floorTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); let r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, 'rgba(120,70,45,.30)'); r.addColorStop(0.45, 'rgba(90,70,60,.12)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); r = g.createRadialGradient(128, 128, 0, 128, 128, 52); r.addColorStop(0, 'rgba(0,0,0,.7)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: false }));
     floor.rotation.x = -Math.PI / 2; floor.position.set(-0.6, 0.001, 0); rig.add(floor);
-    const grid = new THREE.GridHelper(7, 28, 0x334155, 0x1e293b); grid.material.transparent = true; grid.material.opacity = 0.35; grid.position.x = 0.2; rig.add(grid);
+    const grid = new THREE.GridHelper(7, 28, 0xb9bfbb, 0xcfd4d0); grid.material.transparent = true; grid.material.opacity = 0.45; grid.position.x = 0.2; rig.add(grid);
 
     /* labels that follow the parts */
     const L = [
         { a: anchor(boiler, -W / 2 - 0.02, y0 + H - 0.45, D / 2 - 0.2), t: 'Усан цамц (3–4 мм ган)', c: '#38bdf8', s: 'l' },
         { a: anchor(boiler, -0.25, fbY + 0.05, 0.35), t: 'Галлагааны хөндий', c: '#fb923c', s: 'l' },
-        { a: anchor(ash, -fbW * 0.4, 0, fbD / 2 + 0.18), t: 'Үнсний сав', c: '#cbd5e1', s: 'l' },
-        { a: anchor(boiler, -0.45, y0 + H + 0.7, -0.3), t: 'Яндан', c: '#cbd5e1', s: 'l', flue: true },
+        { a: anchor(ash, -fbW * 0.4, 0, fbD / 2 + 0.18), t: 'Үнсний сав', c: '#8a9296', s: 'l' },
+        { a: anchor(boiler, -0.45, y0 + H + 0.7, -0.3), t: 'Яндан', c: '#8a9296', s: 'l', flue: true },
         { a: anchor(ten, 0.05, 0, 0), t: 'ТЭН оролт', c: '#34d399', s: 'r' },
         { a: anchor(rig, 1.15, 1.98, 0.0), t: 'Халуун тосол', c: '#f43f5e', s: 'r', pipe: true },
         { a: anchor(rig, 1.15, 0.42, 0.0), t: 'Хүйтэн тосол', c: '#38bdf8', s: 'r', pipe: true }
@@ -286,50 +287,5 @@ if (!R) { fallback(); } else {
         document.addEventListener('visibilitychange', () => { if (!document.hidden && visible && !running) { clock.getDelta(); loop(); } });
         loop();
     }
-}
-
-/* ---------- embers rising behind the hero text ---------- */
-const hero = $id('home');
-if (hero && !reduce) {
-    const ec = document.createElement('canvas'); ec.setAttribute('aria-hidden', 'true');
-    ec.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0';
-    hero.insertBefore(ec, hero.firstChild);
-    const g = ec.getContext('2d'); let ew = 0, eh = 0; const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const E = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), s: 0.6 + Math.random() * 1.8, v: 0.02 + Math.random() * 0.05, p: Math.random() * 6.28 }));
-    const fit = () => { ew = hero.clientWidth; eh = hero.clientHeight; ec.width = ew * dpr; ec.height = eh * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    const ero = new ResizeObserver(fit); ero.observe(hero); fit();
-    let on = true, last = performance.now(), ticking = false;
-    const start = () => { if (ticking) return; ticking = true; last = performance.now(); requestAnimationFrame(tick); };
-    const eio = new IntersectionObserver((es) => { on = es[0].isIntersecting; if (on) start(); }); eio.observe(hero);
-    function tick(now) {
-        if (!on || document.hidden) { ticking = false; return; }
-        const dt = Math.min((now - last) / 1000, 0.05); last = now;
-        g.clearRect(0, 0, ew, eh);
-        E.forEach(e => {
-            e.y -= e.v * dt; e.p += dt * 1.5; if (e.y < -0.02) { e.y = 1.02; e.x = Math.random(); }
-            const x = (e.x + Math.sin(e.p) * 0.01) * ew, y = e.y * eh, a = Math.min(1, e.y * 1.4) * 0.75;
-            g.beginPath(); g.fillStyle = `rgba(255,${120 + Math.round(e.s * 40)},60,${a})`; g.shadowColor = 'rgba(255,90,30,.9)'; g.shadowBlur = 8; g.arc(x, y, e.s, 0, 6.283); g.fill();
-        });
-        requestAnimationFrame(tick);
-    }
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && on) start(); });
-}
-
-/* ---------- 3D tilt on catalogue cards (cards are re-rendered by filters, so this is delegated) ---------- */
-if (!reduce && matchMedia('(hover: hover)').matches) {
-    ['product-grid', 'electric-grid', 'heater-grid', 'bearing-grid'].forEach(id => {
-        const grid = $id(id); if (!grid) return;
-        grid.style.perspective = '1100px';
-        grid.addEventListener('pointermove', (e) => {
-            const card = e.target.closest('#' + id + ' > div'); if (!card) return;
-            if (!card.classList.contains('tilt-on')) { card.classList.add('tilt-on'); card.style.position = 'relative'; const gl = document.createElement('div'); gl.className = 'tilt-glare'; card.appendChild(gl); }
-            const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-            card.style.setProperty('--gx', x * 100 + '%'); card.style.setProperty('--gy', y * 100 + '%');
-            card.style.transform = `rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg) translateY(-4px)`;
-        });
-        grid.addEventListener('pointerout', (e) => {
-            const card = e.target.closest('#' + id + ' > div'); if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
-        });
-    });
 }
 }

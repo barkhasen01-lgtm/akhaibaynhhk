@@ -120,9 +120,16 @@ test('add to cart updates the badge and survives a reload', async ({ page }) => 
   await expect(page.locator('#cart-items-list')).toContainText('Каракан');
 });
 
+test('each department tile leads to a section with products', async ({ page }) => {
+  await open(page);
+  const hrefs = await page.locator('.dept').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  expect(hrefs).toEqual(['#products', '#electric', '#ten', '#hydrant']);
+  for (const h of hrefs) expect(await page.locator(`${h} .pcard`).count(), h).toBeGreaterThan(0);
+});
+
 test('search modal opens and finds Каракан', async ({ page }) => {
   await open(page);
-  await page.locator('button[aria-label="Хайлт"]').click();
+  await page.locator('.head-search').click();
   const input = page.locator('#quick-search-input');
   await expect(input).toBeVisible();
   await input.fill('Каракан');
@@ -272,7 +279,7 @@ for (const width of [1280, 1366, 1536]) {
       if (big) await page.addInitScript(() => localStorage.setItem('ab-big-text', '1'));
       await open(page);
       const { name, limit } = await page.evaluate(() => {
-        const next = [document.querySelector('#desktop-nav'), document.querySelector('nav.sticky button')].find((e) => e.getBoundingClientRect().width > 0);
+        const next = document.querySelector('.head-search');
         return { name: document.querySelector('.brand-name').getBoundingClientRect().right, limit: next.getBoundingClientRect().left };
       });
       expect(name).toBeLessThanOrEqual(limit);
