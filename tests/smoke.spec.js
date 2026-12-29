@@ -1,10 +1,13 @@
 // @ts-check
-// Smoke tests for the Ахай Баян ХХК single-page site (index.html in the directory above).
+// Smoke tests for the Ахай Баян ХХК site (the pages in the directory above, made by tools/build-pages.py).
 const { test, expect } = require('@playwright/test');
 
 const PHONES = ['99108627', '99042363'];
 const KARAKAN_AREAS = [80, 100, 120, 140, 160, 200];
-const NAV_IDS = ['home', 'products', 'electric', 'ten', 'calculator', 'advantages', 'faq', 'contact'];
+const PAGES = {
+  'index.html': '#k3d-stage', 'zuuh.html': '#product-grid .pcard', 'tsahilgaan-zuuh.html': '#electric-grid .pcard', 'ten.html': '#heater-grid .pcard',
+  'gidrant.html': '#hydrant-grid .pcard', 'tootsooluur.html': '#calc-output button', 'davuu-tal.html': '.why-list', 'asuult.html': '#faq-accordion', 'holboo-barih.html': '#locations-grid article',
+};
 // Third-party hosts the page loads from; their network failures are not site bugs.
 const CDN = /fonts\.googleapis|fonts\.gstatic|cdnjs\.cloudflare|unpkg|jsdelivr/;
 const FORM = 'https://formsubmit.co/**';
@@ -24,30 +27,31 @@ function trackErrors(page) {
   return errors;
 }
 
-async function open(page) {
-  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#product-grid button').first()).toBeVisible();
+async function open(page, file = 'zuuh.html') {
+  await page.goto('/' + file, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator(PAGES[file]).first()).toBeVisible();
 }
 
 test.describe('page basics', () => {
-  test('loads with no JavaScript errors', async ({ page }) => {
-    const errors = trackErrors(page);
-    await page.goto('/index.html', { waitUntil: 'load' });
-    await page.waitForTimeout(500);
-    expect(errors).toEqual([]);
-  });
+  for (const file of Object.keys(PAGES)) {
+    test(`${file} opens without errors, with one main heading and its own title`, async ({ page }) => {
+      const errors = trackErrors(page);
+      await open(page, file);
+      await page.waitForTimeout(500);
+      expect(errors).toEqual([]);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page).toHaveTitle(/Ахай Баян ХХК/);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://akhaibayan.work.gd/' + (file === 'index.html' ? '' : file));
+      if (file !== 'index.html') await expect(page.locator('#desktop-nav a[aria-current="page"]')).toHaveAttribute('href', file);
+    });
+  }
 
-  test('loads with no JavaScript errors when all CDNs are blocked', async ({ page }) => {
-    await page.route(CDN, (route) => route.abort());
-    const errors = trackErrors(page);
-    await page.goto('/index.html', { waitUntil: 'load' });
-    await page.waitForTimeout(500);
-    expect(errors).toEqual([]);
-    await expect(page.locator('#product-grid button').first()).toBeVisible();
+  test('the pages match their sources in _src', async () => {
+    require('child_process').execFileSync('python3', [require('path').join(__dirname, '..', 'tools', 'build-pages.py'), '--check']);
   });
 
   test('title, company name and stall 89', async ({ page }) => {
-    await open(page);
+    await open(page, 'index.html');
     await expect(page).toHaveTitle(/Ахай Баян ХХК/);
     await expect(page).toHaveTitle(/Каракан/);
     const body = await page.locator('body').innerText();
@@ -58,17 +62,26 @@ test.describe('page basics', () => {
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /89-р лангуу/);
   });
 
-  test('every nav anchor points to an existing section', async ({ page }) => {
-    await open(page);
-    for (const id of NAV_IDS) await expect(page.locator(`#${id}`), `#${id}`).toHaveCount(1);
-    const hrefs = await page.locator('#desktop-nav a[href^="#"], #mobile-menu-drawer a[href^="#"]')
-      .evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    expect(hrefs.length).toBeGreaterThanOrEqual(7);
-    for (const href of hrefs) await expect(page.locator(String(href)), String(href)).toHaveCount(1);
+  test('every link inside the site leads to a page that exists', async ({ page, request }) => {
+    const seen = new Set();
+    for (const file of Object.keys(PAGES)) {
+      await open(page, file);
+      for (const h of await page.locator('a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+        if (/^(https?:|tel:|mailto:|data:)/.test(h)) continue;
+        if (h.startsWith('#')) await expect(page.locator(h), `${file} ${h}`).toHaveCount(1); else seen.add(h.split('#')[0]);
+      }
+    }
+    for (const file of Object.keys(PAGES)) expect([...seen]).toContain(file);
+    for (const h of seen) expect((await request.get('/' + h)).status(), h).toBe(200);
+  });
+
+  test('old links to parts of the one long page still arrive', async ({ page }) => {
+    await page.goto('/index.html#contact');
+    await expect(page).toHaveURL(/holboo-barih\.html$/);
   });
 
   test('all tel: links use the two company numbers', async ({ page }) => {
-    await open(page);
+    await open(page, 'tootsooluur.html');
     await page.locator('#calc-area').fill('300'); // renders the "call us" link in the calculator too
     const tels = await page.locator('a[href^="tel:"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     expect(tels.length).toBeGreaterThan(5);
@@ -79,7 +92,7 @@ test.describe('page basics', () => {
 test.describe('heat calculator', () => {
   for (const area of KARAKAN_AREAS) {
     test(`recommends Каракан ${area}м² for a well-insulated ${area} m² house`, async ({ page }) => {
-      await open(page);
+      await open(page, 'tootsooluur.html');
       await page.locator('#calc-height').selectOption('1.0');
       await page.locator('#calc-insulation').selectOption('0.95');
       await page.locator('#calc-area').fill(String(area));
@@ -91,7 +104,7 @@ test.describe('heat calculator', () => {
   }
 
   test('every size from 20 to 190 m² with default settings gets a boiler', async ({ page }) => {
-    await open(page);
+    await open(page, 'tootsooluur.html');
     for (let area = 20; area <= 190; area += 10) {
       await page.locator('#calc-area').fill(String(area));
       await expect(page.locator('#calc-output'), `${area} m²`).toContainText('Санал болгох загвар');
@@ -99,7 +112,7 @@ test.describe('heat calculator', () => {
   });
 
   test('too-large house asks for a special calculation instead of an undersized boiler', async ({ page }) => {
-    await open(page);
+    await open(page, 'tootsooluur.html');
     await page.locator('#calc-area').fill('300');
     await expect(page.locator('#calc-output')).toContainText('Тусгай тооцоо хэрэгтэй');
   });
@@ -120,11 +133,30 @@ test('add to cart updates the badge and survives a reload', async ({ page }) => 
   await expect(page.locator('#cart-items-list')).toContainText('Каракан');
 });
 
-test('each department tile leads to a section with products', async ({ page }) => {
+test('each department tile leads to a page with products', async ({ page }) => {
+  for (const file of ['zuuh.html', 'tsahilgaan-zuuh.html', 'ten.html', 'gidrant.html']) {
+    await open(page, 'index.html');
+    await page.locator(`.dept[href="${file}"]`).click();
+    await expect(page.locator('.pcard').first()).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(file));
+  }
+});
+
+test('the cart keeps its boiler from page to page', async ({ page }) => {
   await open(page);
-  const hrefs = await page.locator('.dept').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-  expect(hrefs).toEqual(['#products', '#electric', '#ten', '#hydrant']);
-  for (const h of hrefs) expect(await page.locator(`${h} .pcard`).count(), h).toBeGreaterThan(0);
+  await page.locator('#product-grid button[onclick^="addToCart"]').first().click();
+  await page.locator('#desktop-nav a[href="asuult.html"]').click();
+  await expect(page.locator('#faq-accordion')).toBeVisible();
+  await expect(page.locator('#cart-badge')).toHaveText('1');
+});
+
+test('asking for a price opens the contact page with that product chosen', async ({ page }) => {
+  await open(page, 'tsahilgaan-zuuh.html');
+  const name = await page.locator('.pcard h3').first().innerText();
+  await page.locator('.pcard button[onclick^="requestQuote"]').first().click();
+  await expect(page).toHaveURL(/holboo-barih\.html#/);
+  await expect(page.locator('#contact-model option:checked')).toContainText(name);
+  await expect(page.locator('#contact-note')).toHaveValue(new RegExp(name.slice(0, 8)));
 });
 
 test('search modal opens and finds Каракан', async ({ page }) => {
@@ -160,8 +192,9 @@ for (const width of [360, 390]) {
     test(`no horizontal overflow at ${width}px${big ? ' with big text' : ''}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       if (big) await page.addInitScript(() => localStorage.setItem('ab-big-text', '1'));
-      await open(page);
-      await page.waitForTimeout(300);
+      for (const file of Object.keys(PAGES)) {
+      await open(page, file);
+      await page.waitForTimeout(150);
       const { scrollWidth, clientWidth, culprits } = await page.evaluate(() => {
         const cw = document.documentElement.clientWidth;
         const culprits = [...document.querySelectorAll('body *')]
@@ -169,7 +202,8 @@ for (const width of [360, 390]) {
           .slice(0, 5).map((el) => `${el.tagName.toLowerCase()}#${el.id}.${String(el.className).slice(0, 40)}`);
         return { scrollWidth: document.documentElement.scrollWidth, clientWidth: cw, culprits };
       });
-      expect(scrollWidth, `overflowing: ${culprits.join(' | ')}`).toBeLessThanOrEqual(clientWidth);
+      expect(scrollWidth, `${file} overflowing: ${culprits.join(' | ')}`).toBeLessThanOrEqual(clientWidth);
+      }
     });
   }
 }
@@ -180,10 +214,10 @@ test.describe('security', () => {
     page.on('request', (r) => { if (!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(r.url())) outside.push(r.url()); });
     page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) problems.push(`${r.status()} ${r.url()}`); });
     page.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) problems.push(m.text()); });
-    await page.goto('/index.html', { waitUntil: 'load' });
-    for (const id of ['electric', 'ten', 'hydrant', 'contact']) { await page.locator(`#${id}`).scrollIntoViewIfNeeded(); await page.waitForTimeout(200); }
+    for (const file of Object.keys(PAGES)) { await page.goto('/' + file, { waitUntil: 'load' }); await page.locator('footer').scrollIntoViewIfNeeded(); await page.waitForTimeout(150); }
     expect(outside).toEqual([]);
     expect(problems).toEqual([]);
+    await page.goto('/gidrant.html', { waitUntil: 'load' });
     expect(await page.evaluate(() => typeof window.THREE)).toBe('object');
   });
 
@@ -203,7 +237,7 @@ test.describe('security', () => {
 
   test('text typed by a visitor is shown as text, never run as code', async ({ page }) => {
     await page.route(FORM, (r) => r.fulfill({ json: { success: 'false' } }));
-    await open(page);
+    await open(page, 'holboo-barih.html');
     await page.locator('#contact-name').fill('<img src=x onerror="window.hacked=1">');
     await page.locator('#contact-phone').fill('99112233');
     await page.locator('form button[type="submit"]').click();
@@ -215,7 +249,7 @@ test.describe('security', () => {
     await open(page);
     const fs = require('fs'), path = require('path');
     const root = path.join(__dirname, '..');
-    const text = ['index.html', 'js/boiler-3d.js', 'js/hydrant-3d.js'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('');
+    const text = [...Object.keys(PAGES), 'js/shop.js', 'js/boiler-3d.js', 'js/hydrant-3d.js'].map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('');
     const css = fs.readFileSync(path.join(root, 'fonts/fonts.css'), 'utf8');
     const missing = [...new Set(text.match(/\bfa-[a-z0-9-]+/g))].filter((n) => !['fa-solid', 'fa-regular'].includes(n) && !css.includes(`.${n}::before`));
     expect(missing, 'run tools/build-icons.py').toEqual([]);
@@ -226,7 +260,7 @@ test.describe('orders', () => {
   test('a callback request is sent once, with the right details', async ({ page }) => {
     const sent = [];
     await page.route(FORM, (r) => { sent.push(r.request().postDataJSON()); return r.fulfill({ json: { success: 'true' } }); });
-    await open(page);
+    await open(page, 'holboo-barih.html');
     await page.locator('#contact-name').fill('Бат');
     await page.locator('#contact-phone').fill('+976 9911-2233');
     await page.locator('form button[type="submit"]').click();
@@ -255,7 +289,7 @@ test.describe('orders', () => {
   test('a spam robot that fills the hidden field sends nothing', async ({ page }) => {
     let sent = 0;
     await page.route(FORM, (r) => { sent += 1; return r.fulfill({ json: { success: 'true' } }); });
-    await open(page);
+    await open(page, 'holboo-barih.html');
     await expect(page.locator('#contact-website')).toBeHidden();
     await page.evaluate(() => { document.getElementById('contact-website').value = 'spam'; });
     await page.locator('#contact-name').fill('Robot');

@@ -32,7 +32,7 @@ h2.text-3xl{font-size:clamp(1.65rem,1.2rem + 1.7vw,2.35rem) !important;line-heig
 .bz-buy{background:var(--accent);color:#fff !important}.bz-buy:hover{background:var(--accent-2)}
 .bz-chip{background:var(--tint);color:var(--accent);border-color:transparent}.bz-price{color:var(--accent)}
 button,a[href^="tel:"]{min-height:44px}
-a[href^="tel:"]{white-space:nowrap}
+a[href^="tel:"]:not(.flex){white-space:nowrap}
 p a[href^="tel:"],td a[href^="tel:"]{min-height:0}
 :focus-visible{outline:3px solid #1f5f8b !important;outline-offset:2px}
 [onclick="toggleFaq(this)"]:focus-visible{outline-offset:-4px}
@@ -100,6 +100,32 @@ i.fa-triangle-exclamation{flex-shrink:0;margin-right:.35rem}
 @media(max-width:379px){.brand-name{white-space:normal;font-size:15px}.head-main{gap:6px}.wrap{padding:0 12px}.sec{padding:48px 12px}.topline{font-size:.8rem}}
 #mobile-menu-drawer nav a:hover{color:var(--accent)}
 #mobile-menu-drawer nav i{color:var(--ink-2) !important}
+
+/* ---------- pages: where you are, the page name, help at the end, other departments ---------- */
+@view-transition{navigation:auto}
+#desktop-nav a[aria-current]{color:var(--accent) !important;font-weight:700 !important;border-color:var(--accent)}
+#mobile-menu-drawer nav a[aria-current]{background:var(--tint);color:var(--accent)}
+.crumbs{padding-top:22px;color:var(--ink-2)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.crumbs a:hover{color:var(--accent)}
+.crumbs span::before{content:"/";margin:0 10px;color:var(--field)}
+.crumbs+.sec{padding-top:18px}
+.page-title{font-size:clamp(1.9rem,1.2rem + 2.4vw,2.9rem);font-weight:800;line-height:1.15;letter-spacing:-.025em}
+.page-title+p{margin-top:12px !important}
+#advantages{padding-top:48px}
+.home-steps .steps{margin-top:0}
+.help{background:#fff;padding:52px 0}
+.help .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px}
+.help h2{font-size:1.6rem;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.help p{color:var(--ink-2);margin-top:6px;max-width:58ch}
+.help-btns{display:flex;flex-wrap:wrap;gap:12px}
+.others{padding:56px 0 72px}
+.others h2{font-size:1.6rem;font-weight:800;margin-bottom:20px}
+.others .dept-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+.others .dept{flex-direction:row;align-items:center;gap:18px;padding:16px 20px}
+.others .dept-pic{height:96px;width:96px;flex:none;margin:0}.others .dept-pic img{height:96px}
+.others .dept-sub{display:block}
+@media(max-width:767px){.others .dept-grid{grid-template-columns:minmax(0,1fr) !important}.help .btn{flex:1 1 220px}.help,.others{padding:40px 0}}
 
 /* ---------- hero ---------- */
 .hero{background:#fff;padding:44px 0 56px}
@@ -211,7 +237,7 @@ i.fa-triangle-exclamation{flex-shrink:0;margin-right:.35rem}
 .why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start}
 .why-pic{position:sticky;top:150px;display:grid;place-items:center}
 .why-pic img{width:100%;max-width:480px;height:auto}
-.why h2,.steps h2{font-weight:800}
+.steps h2{font-weight:800}
 .why-lead{color:var(--ink-2);font-size:1.12rem;margin-top:12px}
 .why-list{margin-top:26px}
 .why-list>div{border-top:1px solid var(--line);padding:20px 0}
@@ -300,6 +326,9 @@ footer{background:#fff !important}
 footer ul a,footer ul button{display:inline-flex;align-items:center;min-height:44px;padding:4px 0}
 footer ul.space-y-2\.5>*,footer ul.space-y-3>*{margin-top:0 !important}
 
+/* phones: the list of boilers is one tap away on its own page */
+@media(max-width:767px){footer div:has(>#footer-models){display:none}}
+
 /* ---------- always-there helpers: text size, and the call bar on phones ---------- */
 #text-size{position:fixed;right:16px;bottom:16px;z-index:35;display:flex;align-items:center;gap:9px;min-height:52px;padding:0 20px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:17px;border:1px solid var(--field);box-shadow:0 6px 20px -8px rgba(30,35,38,.4);cursor:pointer}
 #text-size b{font-size:22px;line-height:1;font-weight:800}
@@ -318,3 +347,4 @@ footer ul.space-y-2\.5>*,footer ul.space-y-3>*{margin-top:0 !important}
 }
 @media(max-width:359px){#call-bar a{font-size:15px !important;gap:6px !important}}
 @media(min-width:768px){#call-bar{display:none}}
+@media(min-width:640px){.filter-row{flex-wrap:nowrap !important;flex:none}#products .max-w-7xl>.flex:first-child{flex-wrap:wrap}#products .max-w-7xl>.flex:first-child>div:first-child{flex:1 1 420px}}

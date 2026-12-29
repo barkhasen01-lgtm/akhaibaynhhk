@@ -1,0 +1,82 @@
+title: Каракан зуухны загварууд, үнэ | Ахай Баян ХХК
+description: Каракан усан цамцтай нам даралтын зуух: 80–200 м² талбайд зориулсан 6 загварын үнэ, чадал, хэмжээ, харьцуулалт.
+crumb: Каракан зуух
+---
+    <section id="products" class="sec px-4 sm:px-6 lg:px-8 bg-slate-900/40 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header & Filter Tabs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <h1 class="page-title">Каракан зуухны загварууд</h1>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">Бүх загвар усан цамцтай, цахилгаан халаагуур (ТЭН) суурилуулах боломжтой, 5 жилийн баталгаатай.</p>
+                </div>
+
+                <!-- Area Filter Buttons -->
+                <div class="filter-row flex flex-wrap gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800" id="filter-tabs">
+                    <button type="button" aria-pressed="true" onclick="filterProducts('all', this)" class="filter-btn active bg-red-600 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">Бүгд</button>
+                    <button type="button" aria-pressed="false" onclick="filterProducts('small', this)" class="filter-btn text-slate-400 hover:text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">80–100м²</button>
+                    <button type="button" aria-pressed="false" onclick="filterProducts('medium', this)" class="filter-btn text-slate-400 hover:text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">120–140м²</button>
+                    <button type="button" aria-pressed="false" onclick="filterProducts('large', this)" class="filter-btn text-slate-400 hover:text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">160–200м²</button>
+                </div>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div class="pgrid" id="product-grid">
+                <!-- Cards dynamically rendered by JS -->
+            </div>
+
+            <p class="mt-6 text-xs text-slate-400 leading-relaxed flex items-start gap-2">
+                <i class="fa-solid fa-circle-info mt-0.5"></i>
+                <span>Үнэ, бэлэн байдал өөрчлөгдөж болно. Захиалгыг манай ажилтан утсаар баталгаажуулснаар хүчин төгөлдөр болно. <button type="button" onclick="openPolicy('terms')" class="underline underline-offset-2 hover:text-white">Худалдах, хүргэх нөхцөл</button></span>
+            </p>
+            <p data-photo-credit="sten" class="invisible mt-3 text-xs text-slate-400 leading-relaxed flex items-start gap-2"></p>
+
+            <!-- Interactive Side-by-Side Technical Comparison Table -->
+            <div class="mt-20">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-2xl font-black text-white">Загваруудын техникийн харьцуулалт</h3>
+                        <p class="text-slate-400 text-sm">Бүх 6 загварын хүчин чадал, жин, усны багтаамж болон үнийг харьцуулж харах</p>
+                    </div>
+                    <span class="text-xs text-slate-400 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800 inline-flex items-center gap-2 self-start">
+                        <i class="fa-solid fa-arrows-left-right text-red-500"></i> Хүснэгтийг хажуу тийш гүйлгэж харна уу
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900 shadow-xl">
+                    <table class="w-full text-left border-collapse min-w-[760px]">
+                        <thead>
+                            <tr class="bg-slate-950 border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+                                <th class="py-4 px-5 font-bold">Загвар</th>
+                                <th class="py-4 px-5 font-bold">Халаах талбай</th>
+                                <th class="py-4 px-5 font-bold">Чадал (кВт)</th>
+                                <th class="py-4 px-5 font-bold">Жин (кг)</th>
+                                <th class="py-4 px-5 font-bold">Яндангийн Ø</th>
+                                <th class="py-4 px-5 font-bold">Усны багтаамж</th>
+                                <th class="py-4 px-5 font-bold">Үнэ (₮)</th>
+                                <th class="py-4 px-5 font-bold text-right">Үйлдэл</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-tbody" class="divide-y divide-slate-800/80 text-sm">
+                            <!-- Rows populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="help">
+        <div class="wrap">
+            <div>
+                <h2>Аль зуух тохирохыг мэдэхгүй байна уу?</h2>
+                <p>Байшингийнхаа талбайг оруулахад тохирох загварыг шууд харуулна. Эсвэл залгаарай, хамт сонгоё.</p>
+            </div>
+            <div class="help-btns">
+                <a href="tootsooluur.html" class="btn btn-main"><i class="fa-solid fa-calculator"></i>Талбай тооцоолох</a>
+                <a href="tel:99108627" class="btn btn-soft"><i class="fa-solid fa-phone"></i>9910-8627</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- others -->

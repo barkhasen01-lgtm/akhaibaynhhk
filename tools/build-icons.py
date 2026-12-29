@@ -7,7 +7,7 @@ import re, subprocess, sys
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 fa, inter = Path(sys.argv[1]), Path(sys.argv[2])
-text = ''.join((root / f).read_text('utf-8') for f in ('index.html', '404.html', 'js/boiler-3d.js', 'js/hydrant-3d.js'))
+text = ''.join((root / f).read_text('utf-8') for f in (*(f'_src/pages/{p.name}' for p in (root / '_src/pages').glob('*.html')), '_src/layout.html', '404.html', 'js/shop.js', 'js/boiler-3d.js', 'js/hydrant-3d.js'))
 used = sorted(set(re.findall(r'\bfa-([a-z0-9-]+)', text)) - {'solid', 'regular'})
 css = (fa / 'css/all.css').read_text('utf-8')
 codes = {}

@@ -1,0 +1,56 @@
+title: Талбай тооцоолуур: тохирох зуухаа ол | Ахай Баян ХХК
+description: Байшингийн талбай, таазны өндөр, дулаалгаар тохирох Каракан зуухыг тооцоолно.
+crumb: Талбай тооцоолуур
+---
+    <section id="calculator" class="sec px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h1 class="page-title">Таны талбайд тохирох Каракан зуух</h1>
+                <p class="text-slate-400 text-sm sm:text-base">Байшингийн талбай, таазны өндөр болон дулаалгын түвшинг сонгож хамгийн оновчтой загвараа тооцоолоорой.</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Area Input -->
+                    <div>
+                        <label for="calc-area" class="block text-sm font-bold text-slate-300 mb-2">
+                            <i class="fa-solid fa-ruler-combined text-red-500 mr-1.5"></i> Халаах талбай (м²)
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="calc-area" min="20" max="300" value="100" placeholder="Жишээ: 100" inputmode="decimal" oninput="runHeatCalculator()" class="w-full bg-slate-950 border border-slate-700 focus:border-red-500 rounded-xl px-4 py-3.5 text-white font-bold text-lg focus:outline-none transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">м²</span>
+                        </div>
+                    </div>
+
+                    <!-- Ceiling Height Select -->
+                    <div>
+                        <label for="calc-height" class="block text-sm font-bold text-slate-300 mb-2">
+                            <i class="fa-solid fa-arrows-up-down text-red-500 mr-1.5"></i> Таазны өндөр
+                        </label>
+                        <select id="calc-height" onchange="runHeatCalculator()" class="w-full bg-slate-950 border border-slate-700 focus:border-red-500 rounded-xl px-4 py-3.5 text-white font-semibold focus:outline-none transition">
+                            <option value="1.0" selected>Энгийн (2.5–2.8 м)</option>
+                            <option value="1.15">Өндөр таазтай (3.0м+)</option>
+                        </select>
+                    </div>
+
+                    <!-- Insulation Level Select -->
+                    <div>
+                        <label for="calc-insulation" class="block text-sm font-bold text-slate-300 mb-2">
+                            <i class="fa-solid fa-temperature-half text-red-500 mr-1.5"></i> Дулаалгын түвшин
+                        </label>
+                        <select id="calc-insulation" onchange="runHeatCalculator()" class="w-full bg-slate-950 border border-slate-700 focus:border-red-500 rounded-xl px-4 py-3.5 text-white font-semibold focus:outline-none transition">
+                            <option value="0.95">Сайн дулаалгатай (тоосго, хөөс, палк)</option>
+                            <option value="1.05" selected>Дундаж дулаалгатай</option>
+                            <option value="1.20">Муу дулаалгатай (хана нь хүйтэн)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamic Recommendation Output Box -->
+                <div id="calc-output" aria-live="polite" class="mt-8 bg-gradient-to-r from-slate-950 via-slate-950 to-red-950/40 border border-slate-800 rounded-2xl p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <!-- Populated by JS -->
+                </div>
+                <p class="mt-4 text-xs text-slate-400">* Ойролцоо тооцоо. Бодит дулааны ачаалал нь цонх, хаалга, дулаалга, байршлаас хамаарна.</p>
+            </div>
+        </div>
+    </section>

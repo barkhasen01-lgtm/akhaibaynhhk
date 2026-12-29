@@ -1,0 +1,201 @@
+title: Ахай Баян ХХК | Каракан усан цамцтай нам даралтын зуух
+description: Ахай Баян ХХК — Каракан усан цамцтай нам даралтын халаалтын зуух (80–200м²), цахилгаан зуух, халаалтын ТЭН. 5 жилийн баталгаа. 100 айл Маргад дэлгүүр, BIG market 89-р лангуу. Утас: 9910-8627, 9904-2363.
+crumb: 
+---
+    <header id="home" class="hero">
+        <div class="wrap">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <h1>Каракан усан цамцтай нам даралтын зуух</h1>
+                    <p class="hero-lead">
+                        ОХУ-ын Сибирийн эрс тэс хүйтэнд зориулан бүтээгдсэн өндөр ашигт үйлийн коэффициенттэй халаалтын зуух. <strong>5 жилийн үйлдвэрийн баталгаа</strong>, <strong>10+ жилийн эдэлгээний чанартай</strong> бөгөөд 80м²-аас 200м² хүртэлх талбайг түлшний хэмнэлттэйгээр найдвартай халаана.
+                    </p>
+                    <p class="hero-price"><span id="hero-from-price" data-from-price>1,800,000₮</span>-өөс эхэлнэ</p>
+                    <div class="hero-actions">
+                        <a href="zuuh.html" class="btn btn-main">Загварууд үзэх</a>
+                        <a href="tootsooluur.html" class="btn btn-soft"><i class="fa-solid fa-calculator"></i>Талбай тооцоолох</a>
+                    </div>
+                    <p class="hero-help">Зуухаа сонгоход тусламж хэрэгтэй юу? Байшингийнхаа талбайг хэлээрэй, хамт сонгоё: <a href="tel:99108627">9910-8627</a></p>
+                </div>
+
+                <!-- Right Column: interactive 3D model of the Karakan boiler (three.js). The SVG drawing below is the fallback. -->
+                <div class="hero-model">
+                    <div class="k3d-card">
+                        <div class="k3d-top">
+                            <div class="k3d-title"><span class="k3d-dot"></span><span id="k3d-title-text">3D загвар · чирж эргүүлнэ</span></div>
+                            <div class="k3d-modes" role="group" aria-label="Харах горим">
+                                <button type="button" id="k3d-cut" aria-pressed="true">Огтлол</button>
+                                <button type="button" id="k3d-full" aria-pressed="false">Бүтэн</button>
+                            </div>
+                        </div>
+                        <div class="k3d-stage" id="k3d-stage">
+                            <canvas id="k3d-canvas" aria-label="Каракан зуухны эргүүлж болох 3D загвар: усан цамц, галлагааны хөндий, үнсний сав, яндан, халуун ба хүйтэн тослын хоолой" role="img"></canvas>
+                            <div class="k3d-labels" id="k3d-labels" aria-hidden="true"></div>
+                            <div class="k3d-hint" id="k3d-hint"><i class="fa-solid fa-hand-pointer"></i> Чирж эргүүлээрэй</div>
+                            <div class="k3d-fallback" id="k3d-fallback" hidden>
+<svg viewBox="0 0 400 330" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hero-svg-title">
+                                <title id="hero-svg-title">Каракан усан цамцтай зуухны хөндлөн огтлол: усан цамц, галлагааны хөндий, үнсний сав</title>
+                                <defs>
+                                    <linearGradient id="steelBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#334155"/>
+                                        <stop offset="50%" stop-color="#1e293b"/>
+                                        <stop offset="100%" stop-color="#0f172a"/>
+                                    </linearGradient>
+                                    <linearGradient id="waterJacket" x1="0%" y1="100%" x2="0%" y2="0%">
+                                        <stop offset="0%" stop-color="#0284c7" stop-opacity="0.45"/>
+                                        <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                                        <stop offset="100%" stop-color="#ea580c" stop-opacity="0.55"/>
+                                    </linearGradient>
+                                    <radialGradient id="fireCore" cx="50%" cy="75%" r="55%">
+                                        <stop offset="0%" stop-color="#fde047"/>
+                                        <stop offset="45%" stop-color="#f97316"/>
+                                        <stop offset="85%" stop-color="#c2410c"/>
+                                        <stop offset="100%" stop-color="#641e0e" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- Blueprint Grid Lines -->
+                                <g stroke="#1e293b" stroke-width="0.75">
+                                    <line x1="20" y1="40" x2="380" y2="40"/>
+                                    <line x1="20" y1="120" x2="380" y2="120"/>
+                                    <line x1="20" y1="200" x2="380" y2="200"/>
+                                    <line x1="20" y1="280" x2="380" y2="280"/>
+                                    <line x1="80" y1="15" x2="80" y2="315"/>
+                                    <line x1="200" y1="15" x2="200" y2="315"/>
+                                    <line x1="320" y1="15" x2="320" y2="315"/>
+                                </g>
+
+                                <!-- Chimney Flue Pipe (Top) -->
+                                <rect x="175" y="15" width="50" height="45" rx="3" fill="url(#steelBody)" stroke="#64748b" stroke-width="2"/>
+                                <path d="M192 52 L192 22 M208 52 L208 22" stroke="#f97316" stroke-width="2" stroke-dasharray="4 4"/>
+                                <text x="235" y="34" fill="#94a3b8" font-size="10" font-family="Inter, sans-serif" font-weight="600">Яндан (Ø115-150мм)</text>
+
+                                <!-- Hot Water Outlet Pipe (Upper Right) -->
+                                <rect x="295" y="75" width="45" height="18" rx="3" fill="#c2410c" stroke="#fdba74" stroke-width="1.5"/>
+                                <path d="M300 84 L336 84" stroke="#ffffff" stroke-width="2" class="animate-water-flow"/>
+                                <text x="300" y="66" fill="#fb923c" font-size="10" font-family="Inter, sans-serif" font-weight="700">Халуун тосол</text>
+
+                                <!-- Cold Return Water Pipe (Lower Right) -->
+                                <rect x="295" y="235" width="45" height="18" rx="3" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
+                                <path d="M336 244 L300 244" stroke="#ffffff" stroke-width="2" class="animate-water-flow"/>
+                                <text x="300" y="270" fill="#38bdf8" font-size="10" font-family="Inter, sans-serif" font-weight="700">Хүйтэн тосол</text>
+
+                                <!-- Outer Boiler Casing -->
+                                <rect x="95" y="55" width="200" height="235" rx="12" fill="url(#steelBody)" stroke="#94a3b8" stroke-width="2.5"/>
+
+                                <!-- Water Jacket Cavity (Surrounds Firebox) -->
+                                <path d="M107 67 H283 V262 H263 V95 H127 V262 H107 Z" fill="url(#waterJacket)" stroke="#38bdf8" stroke-width="1.5"/>
+                                <!-- Heat Exchanger Water Tubes inside upper chamber -->
+                                <rect x="132" y="102" width="126" height="14" rx="4" fill="#0284c7" fill-opacity="0.65" stroke="#38bdf8" stroke-width="1.2"/>
+                                <rect x="132" y="124" width="126" height="14" rx="4" fill="#0284c7" fill-opacity="0.65" stroke="#38bdf8" stroke-width="1.2"/>
+
+                                <!-- Animated Water Circulation Arrows -->
+                                <path d="M117 250 L117 82 L273 82 L273 250" fill="none" stroke="#7dd3fc" stroke-width="2" class="animate-water-flow"/>
+
+                                <!-- Firebox / Combustion Chamber -->
+                                <rect x="130" y="145" width="130" height="92" rx="6" fill="#090d16" stroke="#475569" stroke-width="1.5"/>
+
+                                <!-- Animated Flames inside Firebox -->
+                                <g class="animate-flame">
+                                    <ellipse cx="195" cy="205" rx="52" ry="30" fill="url(#fireCore)"/>
+                                    <path d="M160 232 C155 205, 175 185, 182 165 C190 185, 198 195, 202 158 C215 182, 232 200, 228 232 Z" fill="#f97316" opacity="0.9"/>
+                                    <path d="M172 232 C170 212, 185 198, 194 180 C205 198, 218 212, 215 232 Z" fill="#fde047" opacity="0.95"/>
+                                </g>
+
+                                <!-- Cast Iron Grate Bars -->
+                                <line x1="132" y1="238" x2="258" y2="238" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 5"/>
+
+                                <!-- Ash Pan Drawer -->
+                                <rect x="135" y="246" width="120" height="28" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+                                <circle cx="195" cy="260" r="4" fill="#94a3b8"/>
+
+                                <!-- Boiler Legs -->
+                                <rect x="110" y="290" width="16" height="16" rx="2" fill="#475569"/>
+                                <rect x="264" y="290" width="16" height="16" rx="2" fill="#475569"/>
+
+                                <!-- Callout Labels (Left Side) -->
+                                <line x1="72" y1="115" x2="115" y2="115" stroke="#38bdf8" stroke-width="1.2"/>
+                                <text x="12" y="112" fill="#7dd3fc" font-size="10" font-family="Inter, sans-serif" font-weight="700">Усан цамц</text>
+                                <text x="12" y="124" fill="#94a3b8" font-size="9" font-family="Inter, sans-serif">(3-4мм ган)</text>
+
+                                <line x1="72" y1="195" x2="135" y2="195" stroke="#f97316" stroke-width="1.2"/>
+                                <text x="12" y="192" fill="#fb923c" font-size="10" font-family="Inter, sans-serif" font-weight="700">Галлагааны</text>
+                                <text x="12" y="204" fill="#fb923c" font-size="10" font-family="Inter, sans-serif" font-weight="700">хөндий</text>
+
+                                <line x1="72" y1="260" x2="135" y2="260" stroke="#94a3b8" stroke-width="1.2"/>
+                                <text x="12" y="263" fill="#cbd5e1" font-size="10" font-family="Inter, sans-serif" font-weight="600">Үнсний сав</text>
+                            </svg>
+                            </div>
+                        </div>
+                        <div class="k3d-models" id="k3d-models" role="group" aria-label="Загвар сонгох"></div>
+                        <div class="k3d-spec" id="k3d-spec" aria-live="polite"></div>
+                        <div class="k3d-actions">
+                            <button type="button" id="k3d-buy" class="k3d-buy"><i class="fa-solid fa-cart-plus"></i> <span>Сагсанд хийх</span></button>
+                            <button type="button" id="k3d-more" class="k3d-more"><i class="fa-solid fa-list"></i> <span>Дэлгэрэнгүй</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="depts" aria-labelledby="depts-title">
+        <div class="wrap">
+            <h2 id="depts-title">Танд юу хэрэгтэй вэ?</h2>
+            <div class="dept-grid">
+                <a class="dept dept-main" href="zuuh.html">
+                    <span class="dept-pic"><img src="images/karakan-20.webp" alt="" loading="lazy" decoding="async"></span>
+                    <span class="dept-name">Каракан зуух</span>
+                    <span class="dept-sub"><span data-from-price>1,800,000₮</span>-өөс</span>
+                </a>
+                <a class="dept" href="tsahilgaan-zuuh.html">
+                    <span class="dept-pic"><img src="images/sangay-15-24.webp" alt="" loading="lazy" decoding="async"></span>
+                    <span class="dept-name">Цахилгаан зуух</span>
+                    <span class="dept-sub">6–24 кВт</span>
+                </a>
+                <a class="dept" href="ten.html">
+                    <span class="dept-pic"><img src="images/tenb-p.webp" alt="" loading="lazy" decoding="async"></span>
+                    <span class="dept-name">Халаалтын ТЭН</span>
+                    <span class="dept-sub">Зуухны сэлбэг</span>
+                </a>
+                <a class="dept dept-wide" href="gidrant.html">
+                    <span class="dept-pic"><img src="images/hydrant.webp" alt="" loading="lazy" decoding="async"></span>
+                    <span class="dept-name">Гидрант ба багана</span>
+                    <span class="dept-sub">0.5–2.5 м</span>
+                </a>
+            </div>
+            <dl class="facts">
+                <div><dt>Үйлдвэрийн баталгаа</dt><dd>5 жил</dd></div>
+                <div><dt>Эдэлгээний чанар</dt><dd>10+ жил</dd></div>
+                <div><dt>Зузаан ган хийц</dt><dd>3–4 мм</dd></div>
+                <div><dt>Халаах хүчин чадал</dt><dd>80–200 м²</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="sec home-steps">
+        <div class="max-w-7xl mx-auto">
+            <!-- 3-Step Purchase & Delivery Workflow -->
+            <div class="steps">
+                <h2 class="text-3xl">Хялбар, найдвартай 3 алхам</h2>
+                <ol>
+                    <li><h3>Зөвлөгөө, талбайн тооцоо</h3><p>Манай тооцоолуураар эсвэл <a href="tel:99108627" class="text-red-400 font-semibold hover:underline">9910-8627</a> дугаарт холбогдож талбайдаа тохирох Каракан загвараа сонгоно.</p></li>
+                    <li><h3>Дэлгүүрээс авах эсвэл хүргэлт</h3><p><strong class="text-slate-200" data-locations-inline>100 айл, Маргад дэлгүүр болон BIG market, 89-р лангуу</strong> дээр ирж биеэр үзэж авах эсвэл Улаанбаатар хот дотор хаягаар хүргүүлэн авна.</p></li>
+                    <li><h3>5 жилийн баталгаат хугацаа</h3><p>Зуухаа хүлээн авснаар 5 жилийн албан ёсны баталгаат хугацаа эхэлнэ. Асуудал гарвал бидэнтэй утсаар холбогдоно.</p></li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="help">
+        <div class="wrap">
+            <div>
+                <h2>Аль зуух тохирохыг мэдэхгүй байна уу?</h2>
+                <p>Байшингийнхаа талбайг оруулахад тохирох загварыг шууд харуулна. Эсвэл залгаарай, хамт сонгоё.</p>
+            </div>
+            <div class="help-btns">
+                <a href="tootsooluur.html" class="btn btn-main"><i class="fa-solid fa-calculator"></i>Талбай тооцоолох</a>
+                <a href="tel:99108627" class="btn btn-soft"><i class="fa-solid fa-phone"></i>9910-8627</a>
+            </div>
+        </div>
+    </section>
