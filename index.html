@@ -2920,7 +2920,7 @@ video {
         .k3d-stage{position:relative;margin-top:12px;height:clamp(320px,42vw,430px);border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 85%,#3b1a0d 0%,#0b1120 48%,#020617 100%);border:1px solid rgba(30,41,59,.8);touch-action:pan-y;cursor:grab}
         .k3d-stage:active{cursor:grabbing}
         #hydrant-grid{display:contents}
-        @media (min-width:768px) and (max-width:1279px){.h-ask{grid-column:1/-1}}
+        @media (min-width:1280px){.h-ask{grid-column:span 2}}
         #h3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
         .k3d-stage[hidden]{display:none}
         .h3d-body{display:grid;gap:18px;margin-top:4px}
@@ -3702,7 +3702,7 @@ video {
             <div class="max-w-2xl mb-10">
                 <span class="text-red-400 font-bold text-xs uppercase tracking-widest">Гал унтраах усан хангамж</span>
                 <h2 class="text-3xl sm:text-4xl font-black mt-2">Галын Гидрант ба Багана</h2>
-                <p class="text-slate-400 mt-2 text-sm sm:text-base">Усан хангамжийн шугамын худагт суурилуулж, гал унтраахад ус авах зориулалттай газар доорх гидрант. Зэвэнд тэсвэртэй, 0.5 метрээс 2.5 метр хүртэл өндөртэй. Гидрантаас ус авах багана мөн бий.</p>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">Усан хангамжийн шугамын худагт суурилуулж, гал унтраахад ус авах зориулалттай газар доорх гидрант. Зэвэнд тэсвэртэй, 0.5, 0.75, 1, 1.5, 2, 2.5 метрийн өндөртэй. Гидрантаас ус авах багана мөн бий.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
@@ -3715,7 +3715,7 @@ video {
                         <ol class="space-y-4">
                         <li class="flex items-start gap-3">
                             <span class="shrink-0 w-10 h-10 rounded-xl bg-red-600/20 text-red-400 border border-red-500/30 font-black flex items-center justify-center">1</span>
-                            <span class="text-slate-300 leading-relaxed"><strong class="text-white">Өндөр (H).</strong> Худгийн гүнд тохирох гидрантын өндрийг 0.5–2.5 метрийн хооронд сонгоно. Хуучин гидрант байвал түүний өндрийг хэмжээрэй.</span>
+                            <span class="text-slate-300 leading-relaxed"><strong class="text-white">Өндөр (H).</strong> Худгийн гүнд тохирох гидрантын өндрийг сонгоно: 0.5, 0.75, 1, 1.5, 2 эсвэл 2.5 метр. Хуучин гидрант байвал түүний өндрийг хэмжээрэй.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="shrink-0 w-10 h-10 rounded-xl bg-red-600/20 text-red-400 border border-red-500/30 font-black flex items-center justify-center">2</span>
@@ -4627,12 +4627,17 @@ video {
         }));
 
         // Cast iron underground fire hydrants, and the column used with them.
-        // One card for the whole range (0.5 m to 2.5 m). When prices differ by size, add one row per size.
-        //   height : the text shown for the height
+        // One card per size, like the boilers.
+        //   height : in metres
         //   price  : number in MNT, or null to show "Үнийг лавлана уу" and offer a quote request
         // Body diameter and pressure (see specRows) are the usual figures for underground hydrants of the GOST 8220-85 type.
         const HYDRANT_PRODUCTS = [
-            { id: 'hydrant-cast-iron', kind: 'hydrant', height: '0.5–2.5 м', price: null },
+            { height: 0.5,  price: null },
+            { height: 0.75, price: null },
+            { height: 1,    price: null },
+            { height: 1.5,  price: null },
+            { height: 2,    price: null },
+            { height: 2.5,  price: null },
             // The column (колонка КПА) that is screwed onto the hydrant to take water. Material, weight and price: ask.
             {
                 id: 'hydrant-column', kind: 'column', price: null,
@@ -4644,12 +4649,15 @@ video {
             }
         ].map(p => ({
             type: 'hydrant',
+            kind: 'hydrant',
+            id: 'hydrant-' + String(p.height).replace('.', '-'),
+            photoId: p.kind ? p.id : 'hydrant-cast-iron', // all sizes share one photo
             stock: 'ask',
             badge: 'Газар доорх',
-            name: 'Ширмэн галын гидрант',
-            powerKw: `Өндөр ${p.height}`,
-            shortDesc: 'Усан хангамжийн худагт босоо суурилуулдаг ширмэн их биетэй, зэвэнд тэсвэртэй гидрант. Өндөр нь 0.5–2.5 метр.',
-            fullDesc: 'Усан хангамжийн шугамын худагт, гидрантын суурь дээр босоо суурилуулдаг ширмэн их биетэй, зэвэнд тэсвэртэй гидрант. Гал унтраах үед дээр нь гидрантын багана холбож ус авна. Өндрийг худгийн гүнд тааруулж 0.5–2.5 метрийн хооронд сонгоно. Дотор голч, даралт нь энэ төрлийн ердийн үзүүлэлт тул захиалахын өмнө яг авах загварынхаа үзүүлэлт, гэрчилгээ, бэлэн байдлыг манай ажилтнаас лавлана уу.',
+            name: `Галын гидрант ${p.height} м`,
+            powerKw: `Өндөр ${p.height} м`,
+            shortDesc: `${p.height} метр өндөр, ширмэн их биетэй, зэвэнд тэсвэртэй гидрант. Усан хангамжийн худагт босоо суурилуулна.`,
+            fullDesc: 'Усан хангамжийн шугамын худагт, гидрантын суурь дээр босоо суурилуулдаг ширмэн их биетэй, зэвэнд тэсвэртэй гидрант. Гал унтраах үед дээр нь гидрантын багана холбож ус авна. Өндрийг худгийн гүнд тааруулж сонгоно. Дотор голч, даралт нь энэ төрлийн ердийн үзүүлэлт тул захиалахын өмнө яг авах загварынхаа үзүүлэлт, гэрчилгээ, бэлэн байдлыг манай ажилтнаас лавлана уу.',
             ...p
         }));
 
@@ -4982,7 +4990,7 @@ video {
 
         // The manufacturer's photo for a product, or null (no photo known, or photos switched off in CONFIG)
         function photoFor(p) {
-            const ph = CONFIG.SHOW_MANUFACTURER_PHOTOS ? PHOTOS[p.id] : null;
+            const ph = CONFIG.SHOW_MANUFACTURER_PHOTOS ? PHOTOS[p.photoId || p.id] : null;
             const source = ph && PHOTO_SOURCES[ph.source];
             const src = ph && ph.photo && `images/${ph.photo}.webp`;
             if (!source || !src) return null;
@@ -5033,11 +5041,11 @@ video {
             const isBearing = p.type === 'bearing';
             const priced = p.price != null;
             const isHydrant = p.type === 'hydrant';
-            const chipText = p.kind === 'column' ? 'Багана' : isHydrant ? 'Ширмэн' : isBearing ? 'Подшипник' : isHeater ? p.powerKw : `${isElectric ? '≈' : ''}${p.area} м² хүртэл`;
+            const chipText = p.kind === 'column' ? 'Багана' : isHydrant ? `${p.height} м` : isBearing ? 'Подшипник' : isHeater ? p.powerKw : `${isElectric ? '≈' : ''}${p.area} м² хүртэл`;
             const specs = isHydrant
                 ? [
                     `<span><i class="fa-solid ${p.kind === 'column' ? 'fa-arrows-left-right' : 'fa-ruler-combined'} text-amber-400 mr-1"></i>${esc(p.powerKw)}</span>`,
-                    `<span><i class="fa-solid fa-droplet text-sky-400 mr-1"></i>${p.kind === 'column' ? 'Гидрантад' : 'Усны шугамд'}</span>`
+                    `<span><i class="fa-solid fa-${p.kind === 'column' ? 'droplet text-sky-400' : 'layer-group text-red-400'} mr-1"></i>${p.kind === 'column' ? 'Гидрантад' : 'Ширмэн'}</span>`
                 ]
                 : isBearing
                 ? [
@@ -5653,10 +5661,12 @@ video {
                 return [
                     ['Төрөл', 'Газар доорх', 'text-white'],
                     ['Их биеийн материал', 'Ширэм', 'text-white'],
-                    ['Өндөр (H)', p.height, 'text-amber-400'],
+                    ['Өндөр (H)', `${p.height} м`, 'text-amber-400'],
                     ['Зэврэлт', 'Зэвэнд тэсвэртэй', 'text-white'],
                     ['Их биеийн дотор голч (ердийн)', '125 мм', 'text-sky-400'],
-                    ['Ажлын даралт (ердийн)', '1 МПа (10 бар) хүртэл', 'text-white']
+                    ['Ажлын даралт (ердийн)', '1 МПа (10 бар) хүртэл', 'text-white'],
+                    // GOST 8220-85: at most 95 kg at 1 m, and 10 kg more or less for every 0.25 m
+                    ['Жин (ердийн)', `${95 + (p.height - 1) * 40} кг хүртэл`, 'text-white']
                 ];
             }
             if (p.type === 'heater') {
